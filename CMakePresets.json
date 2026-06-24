@@ -1,0 +1,40 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "clang21-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER":   "$env{LLVMCLANG21}/bin/clang.exe",
+        "CMAKE_CXX_COMPILER": "$env{LLVMCLANG21}/bin/clang++.exe",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "clang21-debug",
+      "displayName": "Clang 21 - Debug",
+      "inherits": "clang21-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RGF_BUILD_EXAMPLES": "ON",
+        "RGF_WARNINGS_AS_ERRORS": "ON"
+      }
+    },
+    {
+      "name": "clang21-release",
+      "displayName": "Clang 21 - Release",
+      "inherits": "clang21-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "RGF_BUILD_EXAMPLES": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "clang21-debug",   "configurePreset": "clang21-debug" },
+    { "name": "clang21-release", "configurePreset": "clang21-release" }
+  ]
+}
